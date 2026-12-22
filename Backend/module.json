@@ -3,7 +3,10 @@
     "name": "Backend",
     "type": 3,
     "vendor": "Kai Schnittcher",
-    "aliases": [],
+    "aliases": [
+        "NSPanel",
+        "NSPanel Backend"
+    ],
     "parentRequirements": [
         "{043EA491-0325-4ADD-8FC2-A30C8EEB4D3F}"
     ],

@@ -1,8 +1,14 @@
 {
     "translations": {
         "de": {
-            "Translation 1": "Übersetzung 1",
-            "Translation 2": "Übersetzung 2"
+            "Full topic": "Full Topic",
+            "A panel appears here as soon as its display starts. Restart the panel if it is missing.": "Ein Panel erscheint hier, sobald sein Display startet. Fehlt es, das Panel neu starten.",
+            "Panels": "Panels",
+            "MQTT topic": "MQTT-Topic",
+            "Model": "Modell",
+            "Display version": "Displayversion",
+            "Donations": "Spenden / Schenkung",
+            "This module is free for non-commercial use. Donations to support the author are accepted here:    ": "Dieses Modul ist für die nicht kommerzielle Nutzung kostenlos, Schenkungen als Unterstützung für den Autor werden hier akzeptiert:    "
         }
     }
 }

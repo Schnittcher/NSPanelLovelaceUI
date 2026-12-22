@@ -1,585 +1,3371 @@
 {
     "elements": [
         {
-            "type": "ValidationTextBox",
-            "name": "topic",
-            "caption": "MQTT Topic"
+            "type": "RowLayout",
+            "items": [
+                {
+                    "type": "ValidationTextBox",
+                    "name": "topic",
+                    "caption": "MQTT topic"
+                },
+                {
+                    "type": "ValidationTextBox",
+                    "name": "fullTopic",
+                    "caption": "Full topic"
+                }
+            ]
         },
         {
-            "type": "ValidationTextBox",
-            "name": "fullTopic",
-            "caption": "Full Topic"
+            "type": "RowLayout",
+            "items": [
+                {
+                    "type": "Select",
+                    "name": "model",
+                    "caption": "Model",
+                    "options": [
+                        {
+                            "caption": "EU",
+                            "value": "eu"
+                        },
+                        {
+                            "caption": "US portrait",
+                            "value": "us-p"
+                        },
+                        {
+                            "caption": "US landscape",
+                            "value": "us-l"
+                        }
+                    ]
+                },
+                {
+                    "type": "Select",
+                    "name": "tempUnit",
+                    "caption": "Temperature unit",
+                    "options": [
+                        {
+                            "caption": "Celsius",
+                            "value": "celsius"
+                        },
+                        {
+                            "caption": "Fahrenheit",
+                            "value": "fahrenheit"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Cards",
+            "expanded": true,
+            "items": [
+                {
+                    "type": "List",
+                    "name": "listCards",
+                    "caption": "Cards",
+                    "rowCount": 8,
+                    "add": true,
+                    "delete": true,
+                    "changeOrder": true,
+                    "columns": [
+                        {
+                            "caption": "Heading",
+                            "name": "heading",
+                            "width": "auto",
+                            "add": "",
+                            "edit": {
+                                "type": "ValidationTextBox",
+                                "caption": "Heading"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Card type",
+                            "name": "cardType",
+                            "width": "150px",
+                            "add": "cardEntities",
+                            "edit": {
+                                "type": "Select",
+                                "caption": "Card type",
+                                "options": [
+                                    {
+                                        "caption": "Entities",
+                                        "value": "cardEntities"
+                                    },
+                                    {
+                                        "caption": "Grid",
+                                        "value": "cardGrid"
+                                    },
+                                    {
+                                        "caption": "Climate",
+                                        "value": "cardThermo"
+                                    },
+                                    {
+                                        "caption": "Media",
+                                        "value": "cardMedia"
+                                    },
+                                    {
+                                        "caption": "Alarm",
+                                        "value": "cardAlarm"
+                                    },
+                                    {
+                                        "caption": "Unlock with code",
+                                        "value": "cardUnlock"
+                                    },
+                                    {
+                                        "caption": "QR code",
+                                        "value": "cardQR"
+                                    },
+                                    {
+                                        "caption": "Power",
+                                        "value": "cardPower"
+                                    },
+                                    {
+                                        "caption": "Bar chart",
+                                        "value": "cardChart"
+                                    },
+                                    {
+                                        "caption": "Line chart",
+                                        "value": "cardLChart"
+                                    }
+                                ]
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Key (for destinations and scripts)",
+                            "name": "key",
+                            "width": "150px",
+                            "add": "",
+                            "edit": {
+                                "type": "ValidationTextBox",
+                                "caption": "Key (for destinations and scripts)"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Arrows",
+                            "name": "navigation",
+                            "width": "180px",
+                            "add": "~delete~~~~~delete~~~~~",
+                            "edit": {
+                                "type": "Select",
+                                "caption": "Arrows",
+                                "options": [
+                                    {
+                                        "caption": "None",
+                                        "value": "~delete~~~~~delete~~~~~"
+                                    },
+                                    {
+                                        "caption": "Next",
+                                        "value": "~delete~~~~~x~navNext~>~65535~~"
+                                    },
+                                    {
+                                        "caption": "Previous",
+                                        "value": "x~navPrev~<~65535~~~delete~~~~~"
+                                    },
+                                    {
+                                        "caption": "Previous and next",
+                                        "value": "x~navPrev~<~65535~~~x~navNext~>~65535~~"
+                                    }
+                                ]
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Hidden (only reachable by destination)",
+                            "name": "hidden",
+                            "width": "150px",
+                            "add": false,
+                            "edit": {
+                                "type": "CheckBox",
+                                "caption": "Hidden (only reachable by destination)"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Code (digits)",
+                            "name": "pin",
+                            "width": "100px",
+                            "add": "",
+                            "visible": false,
+                            "save": true
+                        },
+                        {
+                            "caption": "Destination after unlocking",
+                            "name": "unlockDestination",
+                            "width": "100px",
+                            "add": "",
+                            "visible": false,
+                            "edit": {
+                                "type": "Select",
+                                "caption": "Destination after unlocking",
+                                "options": [
+                                    {
+                                        "caption": "None",
+                                        "value": ""
+                                    }
+                                ]
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Content of the QR code",
+                            "name": "qrCode",
+                            "width": "100px",
+                            "add": "",
+                            "visible": false,
+                            "edit": {
+                                "type": "ValidationTextBox",
+                                "caption": "Content of the QR code",
+                                "multiline": true
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Variable (logged in the archive)",
+                            "name": "chartVariable",
+                            "width": "100px",
+                            "add": 0,
+                            "visible": false,
+                            "edit": {
+                                "type": "SelectVariable",
+                                "caption": "Variable (logged in the archive)"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Period",
+                            "name": "chartPeriod",
+                            "width": "100px",
+                            "add": "hours24",
+                            "visible": false,
+                            "edit": {
+                                "type": "Select",
+                                "caption": "Period",
+                                "options": [
+                                    {
+                                        "caption": "Last 6 hours",
+                                        "value": "hours6"
+                                    },
+                                    {
+                                        "caption": "Last 24 hours",
+                                        "value": "hours24"
+                                    },
+                                    {
+                                        "caption": "Last 7 days",
+                                        "value": "days7"
+                                    },
+                                    {
+                                        "caption": "Last 30 days",
+                                        "value": "days30"
+                                    },
+                                    {
+                                        "caption": "Last 12 months",
+                                        "value": "months12"
+                                    }
+                                ]
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Axis label (empty = unit of the variable)",
+                            "name": "chartLabel",
+                            "width": "100px",
+                            "add": "",
+                            "visible": false,
+                            "edit": {
+                                "type": "ValidationTextBox",
+                                "caption": "Axis label (empty = unit of the variable)"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Chart color",
+                            "name": "chartColor",
+                            "width": "100px",
+                            "add": -1,
+                            "visible": false,
+                            "edit": {
+                                "type": "SelectColor",
+                                "caption": "Chart color"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Entities",
+                            "name": "cardEntitiesValues",
+                            "width": "100px",
+                            "add": [],
+                            "visible": false,
+                            "edit": {
+                                "type": "List"
+                            }
+                        },
+                        {
+                            "caption": "Climate",
+                            "name": "cardThermoValues",
+                            "width": "100px",
+                            "add": [],
+                            "visible": false,
+                            "edit": {
+                                "type": "List"
+                            }
+                        },
+                        {
+                            "caption": "Media player",
+                            "name": "cardMediaValues",
+                            "width": "100px",
+                            "add": [],
+                            "visible": false,
+                            "edit": {
+                                "type": "List"
+                            }
+                        },
+                        {
+                            "caption": "Alarm system",
+                            "name": "cardAlarmValues",
+                            "width": "100px",
+                            "add": [],
+                            "visible": false,
+                            "edit": {
+                                "type": "List"
+                            }
+                        },
+                        {
+                            "caption": "Own navigation buttons",
+                            "name": "navItems",
+                            "width": "100px",
+                            "add": [],
+                            "visible": false,
+                            "edit": {
+                                "type": "List"
+                            }
+                        }
+                    ],
+                    "form": [
+                        {
+                            "type": "ValidationTextBox",
+                            "name": "heading",
+                            "caption": "Heading"
+                        },
+                        {
+                            "type": "Select",
+                            "name": "cardType",
+                            "caption": "Card type",
+                            "options": [
+                                {
+                                    "caption": "Entities",
+                                    "value": "cardEntities"
+                                },
+                                {
+                                    "caption": "Grid",
+                                    "value": "cardGrid"
+                                },
+                                {
+                                    "caption": "Climate",
+                                    "value": "cardThermo"
+                                },
+                                {
+                                    "caption": "Media",
+                                    "value": "cardMedia"
+                                },
+                                {
+                                    "caption": "Alarm",
+                                    "value": "cardAlarm"
+                                },
+                                {
+                                    "caption": "Unlock with code",
+                                    "value": "cardUnlock"
+                                },
+                                {
+                                    "caption": "QR code",
+                                    "value": "cardQR"
+                                },
+                                {
+                                    "caption": "Power",
+                                    "value": "cardPower"
+                                },
+                                {
+                                    "caption": "Bar chart",
+                                    "value": "cardChart"
+                                },
+                                {
+                                    "caption": "Line chart",
+                                    "value": "cardLChart"
+                                }
+                            ],
+                            "onChange": "NSP_UICardType($id, $cardType);"
+                        },
+                        {
+                            "type": "ValidationTextBox",
+                            "name": "key",
+                            "caption": "Key (for destinations and scripts)"
+                        },
+                        {
+                            "type": "CheckBox",
+                            "name": "hidden",
+                            "caption": "Hidden (only reachable by destination)"
+                        },
+                        {
+                            "type": "Select",
+                            "name": "navigation",
+                            "caption": "Arrows",
+                            "options": [
+                                {
+                                    "caption": "None",
+                                    "value": "~delete~~~~~delete~~~~~"
+                                },
+                                {
+                                    "caption": "Next",
+                                    "value": "~delete~~~~~x~navNext~>~65535~~"
+                                },
+                                {
+                                    "caption": "Previous",
+                                    "value": "x~navPrev~<~65535~~~delete~~~~~"
+                                },
+                                {
+                                    "caption": "Previous and next",
+                                    "value": "x~navPrev~<~65535~~~x~navNext~>~65535~~"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "PasswordTextBox",
+                            "name": "pin",
+                            "caption": "Code (digits)"
+                        },
+                        {
+                            "type": "Select",
+                            "name": "unlockDestination",
+                            "caption": "Destination after unlocking",
+                            "options": [
+                                {
+                                    "caption": "None",
+                                    "value": ""
+                                }
+                            ]
+                        },
+                        {
+                            "type": "ValidationTextBox",
+                            "name": "qrCode",
+                            "caption": "Content of the QR code",
+                            "multiline": true
+                        },
+                        {
+                            "type": "SelectVariable",
+                            "name": "chartVariable",
+                            "caption": "Variable (logged in the archive)"
+                        },
+                        {
+                            "type": "Select",
+                            "name": "chartPeriod",
+                            "caption": "Period",
+                            "options": [
+                                {
+                                    "caption": "Last 6 hours",
+                                    "value": "hours6"
+                                },
+                                {
+                                    "caption": "Last 24 hours",
+                                    "value": "hours24"
+                                },
+                                {
+                                    "caption": "Last 7 days",
+                                    "value": "days7"
+                                },
+                                {
+                                    "caption": "Last 30 days",
+                                    "value": "days30"
+                                },
+                                {
+                                    "caption": "Last 12 months",
+                                    "value": "months12"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "ValidationTextBox",
+                            "name": "chartLabel",
+                            "caption": "Axis label (empty = unit of the variable)"
+                        },
+                        {
+                            "type": "SelectColor",
+                            "name": "chartColor",
+                            "caption": "Chart color"
+                        },
+                        {
+                            "type": "List",
+                            "name": "cardEntitiesValues",
+                            "caption": "Entities",
+                            "rowCount": 6,
+                            "add": true,
+                            "delete": true,
+                            "changeOrder": true,
+                            "columns": [
+                                {
+                                    "caption": "Type",
+                                    "name": "type",
+                                    "width": "150px",
+                                    "add": "light",
+                                    "edit": {
+                                        "type": "Select",
+                                        "caption": "Type",
+                                        "options": [
+                                            {
+                                                "caption": "Light",
+                                                "value": "light"
+                                            },
+                                            {
+                                                "caption": "Switch",
+                                                "value": "switch"
+                                            },
+                                            {
+                                                "caption": "Shutter",
+                                                "value": "shutter"
+                                            },
+                                            {
+                                                "caption": "Fan",
+                                                "value": "fan"
+                                            },
+                                            {
+                                                "caption": "Button",
+                                                "value": "button"
+                                            },
+                                            {
+                                                "caption": "Number",
+                                                "value": "number"
+                                            },
+                                            {
+                                                "caption": "Selection",
+                                                "value": "input_sel"
+                                            },
+                                            {
+                                                "caption": "Text",
+                                                "value": "text"
+                                            },
+                                            {
+                                                "caption": "Timer",
+                                                "value": "timer"
+                                            },
+                                            {
+                                                "caption": "Open card",
+                                                "value": "navigate"
+                                            },
+                                            {
+                                                "caption": "Run script",
+                                                "value": "script"
+                                            },
+                                            {
+                                                "caption": "Empty place",
+                                                "value": "delete"
+                                            }
+                                        ]
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Name",
+                                    "name": "DisplayNameEntity",
+                                    "width": "250px",
+                                    "add": "",
+                                    "edit": {
+                                        "type": "ValidationTextBox",
+                                        "caption": "Name"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Variable",
+                                    "name": "internalNameEntity",
+                                    "width": "auto",
+                                    "add": 0,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Variable"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Icon (MDI name)",
+                                    "name": "icon",
+                                    "width": "180px",
+                                    "add": "",
+                                    "edit": {
+                                        "type": "ValidationTextBox",
+                                        "caption": "Icon (MDI name)"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Fixed text (placeholder {{VariableID}})",
+                                    "name": "text",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "ValidationTextBox",
+                                        "caption": "Fixed text (placeholder {{VariableID}})"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Brightness",
+                                    "name": "sliderBrightnessPos",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Brightness"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Color temperature",
+                                    "name": "sliderColorTempPos",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Color temperature"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Color",
+                                    "name": "colorMode",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Color"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Effect",
+                                    "name": "effect",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Effect"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Movement (up, stop, down)",
+                                    "name": "moveVariable",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Movement (up, stop, down)"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Tilt position",
+                                    "name": "tiltVariable",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Tilt position"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Kind",
+                                    "name": "shutterKind",
+                                    "width": "100px",
+                                    "add": "shutter",
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "Select",
+                                        "caption": "Kind",
+                                        "options": [
+                                            {
+                                                "caption": "Shutter",
+                                                "value": "shutter"
+                                            },
+                                            {
+                                                "caption": "Blind",
+                                                "value": "blind"
+                                            },
+                                            {
+                                                "caption": "Awning",
+                                                "value": "awning"
+                                            },
+                                            {
+                                                "caption": "Curtain",
+                                                "value": "curtain"
+                                            },
+                                            {
+                                                "caption": "Door",
+                                                "value": "door"
+                                            },
+                                            {
+                                                "caption": "Garage door",
+                                                "value": "garage"
+                                            },
+                                            {
+                                                "caption": "Gate",
+                                                "value": "gate"
+                                            },
+                                            {
+                                                "caption": "Window",
+                                                "value": "window"
+                                            }
+                                        ]
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Invert direction",
+                                    "name": "invert",
+                                    "width": "100px",
+                                    "add": false,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "CheckBox",
+                                        "caption": "Invert direction"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Speed",
+                                    "name": "fanSpeed",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Speed"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Fan mode",
+                                    "name": "fanMode",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Fan mode"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Duration",
+                                    "name": "duration",
+                                    "width": "100px",
+                                    "add": 300,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "NumberSpinner",
+                                        "caption": "Duration",
+                                        "suffix": "seconds",
+                                        "minimum": 1,
+                                        "maximum": 5999
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Destination",
+                                    "name": "destination",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "Select",
+                                        "caption": "Destination",
+                                        "options": [
+                                            {
+                                                "caption": "None",
+                                                "value": ""
+                                            }
+                                        ]
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Script",
+                                    "name": "scriptID",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectScript",
+                                        "caption": "Script"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Icon when active (MDI name)",
+                                    "name": "iconOn",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "ValidationTextBox",
+                                        "caption": "Icon when active (MDI name)"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Icon color",
+                                    "name": "color",
+                                    "width": "100px",
+                                    "add": -1,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectColor",
+                                        "caption": "Icon color"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Icon color when active",
+                                    "name": "colorOn",
+                                    "width": "100px",
+                                    "add": -1,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectColor",
+                                        "caption": "Icon color when active"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Icon from variable (weather condition or MDI name)",
+                                    "name": "iconVariable",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Icon from variable (weather condition or MDI name)"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Font size",
+                                    "name": "font",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "Select",
+                                        "caption": "Font size",
+                                        "options": [
+                                            {
+                                                "caption": "Default",
+                                                "value": ""
+                                            },
+                                            {
+                                                "caption": "Small",
+                                                "value": "small"
+                                            },
+                                            {
+                                                "caption": "Medium",
+                                                "value": "medium"
+                                            },
+                                            {
+                                                "caption": "Medium with icons",
+                                                "value": "medium-icon"
+                                            },
+                                            {
+                                                "caption": "Large",
+                                                "value": "large"
+                                            }
+                                        ]
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Hide while this variable is active",
+                                    "name": "hideVariable",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Hide while this variable is active"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Flow",
+                                    "name": "speed",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "NumberSpinner",
+                                        "caption": "Flow",
+                                        "minimum": -120,
+                                        "maximum": 120
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Flow from variable",
+                                    "name": "speedVariable",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Flow from variable"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Matches",
+                                    "name": "iconChoice",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "save": false
+                                },
+                                {
+                                    "caption": "Matches",
+                                    "name": "iconOnChoice",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "save": false
+                                }
+                            ],
+                            "form": [
+                                {
+                                    "type": "Select",
+                                    "name": "type",
+                                    "caption": "Type",
+                                    "options": [
+                                        {
+                                            "caption": "Light",
+                                            "value": "light"
+                                        },
+                                        {
+                                            "caption": "Switch",
+                                            "value": "switch"
+                                        },
+                                        {
+                                            "caption": "Shutter",
+                                            "value": "shutter"
+                                        },
+                                        {
+                                            "caption": "Fan",
+                                            "value": "fan"
+                                        },
+                                        {
+                                            "caption": "Button",
+                                            "value": "button"
+                                        },
+                                        {
+                                            "caption": "Number",
+                                            "value": "number"
+                                        },
+                                        {
+                                            "caption": "Selection",
+                                            "value": "input_sel"
+                                        },
+                                        {
+                                            "caption": "Text",
+                                            "value": "text"
+                                        },
+                                        {
+                                            "caption": "Timer",
+                                            "value": "timer"
+                                        },
+                                        {
+                                            "caption": "Open card",
+                                            "value": "navigate"
+                                        },
+                                        {
+                                            "caption": "Run script",
+                                            "value": "script"
+                                        },
+                                        {
+                                            "caption": "Empty place",
+                                            "value": "delete"
+                                        }
+                                    ],
+                                    "onChange": "NSP_UIEntityType($id, $type);"
+                                },
+                                {
+                                    "type": "ValidationTextBox",
+                                    "name": "DisplayNameEntity",
+                                    "caption": "Name"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "internalNameEntity",
+                                    "caption": "Variable"
+                                },
+                                {
+                                    "type": "ValidationTextBox",
+                                    "name": "text",
+                                    "caption": "Fixed text (placeholder {{VariableID}})"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "sliderBrightnessPos",
+                                    "caption": "Brightness"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "sliderColorTempPos",
+                                    "caption": "Color temperature"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "colorMode",
+                                    "caption": "Color"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "effect",
+                                    "caption": "Effect"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "moveVariable",
+                                    "caption": "Movement (up, stop, down)"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "tiltVariable",
+                                    "caption": "Tilt position"
+                                },
+                                {
+                                    "type": "Select",
+                                    "name": "shutterKind",
+                                    "caption": "Kind",
+                                    "options": [
+                                        {
+                                            "caption": "Shutter",
+                                            "value": "shutter"
+                                        },
+                                        {
+                                            "caption": "Blind",
+                                            "value": "blind"
+                                        },
+                                        {
+                                            "caption": "Awning",
+                                            "value": "awning"
+                                        },
+                                        {
+                                            "caption": "Curtain",
+                                            "value": "curtain"
+                                        },
+                                        {
+                                            "caption": "Door",
+                                            "value": "door"
+                                        },
+                                        {
+                                            "caption": "Garage door",
+                                            "value": "garage"
+                                        },
+                                        {
+                                            "caption": "Gate",
+                                            "value": "gate"
+                                        },
+                                        {
+                                            "caption": "Window",
+                                            "value": "window"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "CheckBox",
+                                    "name": "invert",
+                                    "caption": "Invert direction"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "fanSpeed",
+                                    "caption": "Speed"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "fanMode",
+                                    "caption": "Fan mode"
+                                },
+                                {
+                                    "type": "NumberSpinner",
+                                    "name": "duration",
+                                    "caption": "Duration",
+                                    "suffix": "seconds",
+                                    "minimum": 1,
+                                    "maximum": 5999
+                                },
+                                {
+                                    "type": "Select",
+                                    "name": "destination",
+                                    "caption": "Destination",
+                                    "options": [
+                                        {
+                                            "caption": "None",
+                                            "value": ""
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "SelectScript",
+                                    "name": "scriptID",
+                                    "caption": "Script"
+                                },
+                                {
+                                    "type": "ExpansionPanel",
+                                    "caption": "Appearance",
+                                    "items": [
+                                        {
+                                            "type": "RowLayout",
+                                            "name": "iconRow",
+                                            "items": [
+                                                {
+                                                    "type": "ValidationTextBox",
+                                                    "name": "icon",
+                                                    "caption": "Icon (MDI name)"
+                                                },
+                                                {
+                                                    "type": "Button",
+                                                    "caption": "Search",
+                                                    "onClick": "NSP_UISearchIcons($id, 'icon', $icon);"
+                                                },
+                                                {
+                                                    "type": "Select",
+                                                    "name": "iconChoice",
+                                                    "caption": "Matches",
+                                                    "visible": false,
+                                                    "options": [
+                                                        {
+                                                            "caption": "Please select",
+                                                            "value": ""
+                                                        }
+                                                    ],
+                                                    "onChange": "NSP_UIApplyIcon($id, 'icon', $iconChoice);"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "RowLayout",
+                                            "name": "iconOnRow",
+                                            "items": [
+                                                {
+                                                    "type": "ValidationTextBox",
+                                                    "name": "iconOn",
+                                                    "caption": "Icon when active (MDI name)"
+                                                },
+                                                {
+                                                    "type": "Button",
+                                                    "caption": "Search",
+                                                    "onClick": "NSP_UISearchIcons($id, 'iconOn', $iconOn);"
+                                                },
+                                                {
+                                                    "type": "Select",
+                                                    "name": "iconOnChoice",
+                                                    "caption": "Matches",
+                                                    "visible": false,
+                                                    "options": [
+                                                        {
+                                                            "caption": "Please select",
+                                                            "value": ""
+                                                        }
+                                                    ],
+                                                    "onChange": "NSP_UIApplyIcon($id, 'iconOn', $iconOnChoice);"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "SelectColor",
+                                            "name": "color",
+                                            "caption": "Icon color"
+                                        },
+                                        {
+                                            "type": "SelectColor",
+                                            "name": "colorOn",
+                                            "caption": "Icon color when active"
+                                        },
+                                        {
+                                            "type": "SelectVariable",
+                                            "name": "iconVariable",
+                                            "caption": "Icon from variable (weather condition or MDI name)"
+                                        },
+                                        {
+                                            "type": "Select",
+                                            "name": "font",
+                                            "caption": "Font size",
+                                            "options": [
+                                                {
+                                                    "caption": "Default",
+                                                    "value": ""
+                                                },
+                                                {
+                                                    "caption": "Small",
+                                                    "value": "small"
+                                                },
+                                                {
+                                                    "caption": "Medium",
+                                                    "value": "medium"
+                                                },
+                                                {
+                                                    "caption": "Medium with icons",
+                                                    "value": "medium-icon"
+                                                },
+                                                {
+                                                    "caption": "Large",
+                                                    "value": "large"
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "SelectVariable",
+                                            "name": "hideVariable",
+                                            "caption": "Hide while this variable is active"
+                                        },
+                                        {
+                                            "type": "NumberSpinner",
+                                            "name": "speed",
+                                            "caption": "Flow",
+                                            "minimum": -120,
+                                            "maximum": 120
+                                        },
+                                        {
+                                            "type": "SelectVariable",
+                                            "name": "speedVariable",
+                                            "caption": "Flow from variable"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "List",
+                            "name": "cardThermoValues",
+                            "caption": "Climate",
+                            "rowCount": 2,
+                            "add": true,
+                            "delete": true,
+                            "changeOrder": true,
+                            "columns": [
+                                {
+                                    "caption": "Target temperature",
+                                    "name": "destTemp",
+                                    "width": "auto",
+                                    "add": 0,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Target temperature"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Current temperature",
+                                    "name": "currentTemp",
+                                    "width": "250px",
+                                    "add": 0,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Current temperature"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Variable (optional)",
+                                    "name": "internalNameEntity",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Variable (optional)"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Lower target temperature",
+                                    "name": "destTempLow",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Lower target temperature"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Operating mode",
+                                    "name": "status",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Operating mode"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Shown operating modes (comma separated, empty = all)",
+                                    "name": "supportedModes",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "ValidationTextBox",
+                                        "caption": "Shown operating modes (comma separated, empty = all)"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Current activity",
+                                    "name": "hvacAction",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Current activity"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Preset",
+                                    "name": "presetMode",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Preset"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Swing",
+                                    "name": "swingMode",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Swing"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Fan mode",
+                                    "name": "fanMode",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Fan mode"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Minimum temperature",
+                                    "name": "minTemp",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Minimum temperature"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Maximum temperature",
+                                    "name": "maxTemp",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Maximum temperature"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Step size",
+                                    "name": "stepTemp",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Step size"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Icon (MDI name)",
+                                    "name": "icon",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "ValidationTextBox",
+                                        "caption": "Icon (MDI name)"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Icon color",
+                                    "name": "color",
+                                    "width": "100px",
+                                    "add": -1,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectColor",
+                                        "caption": "Icon color"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Matches",
+                                    "name": "iconChoice",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "save": false
+                                }
+                            ],
+                            "form": [
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "internalNameEntity",
+                                    "caption": "Variable (optional)"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "currentTemp",
+                                    "caption": "Current temperature"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "destTemp",
+                                    "caption": "Target temperature"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "destTempLow",
+                                    "caption": "Lower target temperature"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "status",
+                                    "caption": "Operating mode"
+                                },
+                                {
+                                    "type": "ValidationTextBox",
+                                    "name": "supportedModes",
+                                    "caption": "Shown operating modes (comma separated, empty = all)"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "hvacAction",
+                                    "caption": "Current activity"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "presetMode",
+                                    "caption": "Preset"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "swingMode",
+                                    "caption": "Swing"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "fanMode",
+                                    "caption": "Fan mode"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "minTemp",
+                                    "caption": "Minimum temperature"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "maxTemp",
+                                    "caption": "Maximum temperature"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "stepTemp",
+                                    "caption": "Step size"
+                                },
+                                {
+                                    "type": "RowLayout",
+                                    "name": "iconRow",
+                                    "items": [
+                                        {
+                                            "type": "ValidationTextBox",
+                                            "name": "icon",
+                                            "caption": "Icon (MDI name)"
+                                        },
+                                        {
+                                            "type": "Button",
+                                            "caption": "Search",
+                                            "onClick": "NSP_UISearchIcons($id, 'icon', $icon);"
+                                        },
+                                        {
+                                            "type": "Select",
+                                            "name": "iconChoice",
+                                            "caption": "Matches",
+                                            "visible": false,
+                                            "options": [
+                                                {
+                                                    "caption": "Please select",
+                                                    "value": ""
+                                                }
+                                            ],
+                                            "onChange": "NSP_UIApplyIcon($id, 'icon', $iconChoice);"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "SelectColor",
+                                    "name": "color",
+                                    "caption": "Icon color"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "List",
+                            "name": "cardMediaValues",
+                            "caption": "Media player",
+                            "rowCount": 2,
+                            "add": true,
+                            "delete": true,
+                            "changeOrder": true,
+                            "columns": [
+                                {
+                                    "caption": "Title",
+                                    "name": "title",
+                                    "width": "auto",
+                                    "add": 0,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Title"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Playback",
+                                    "name": "playPause",
+                                    "width": "250px",
+                                    "add": 0,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Playback"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Object (optional)",
+                                    "name": "internalNameEntity",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectObject",
+                                        "caption": "Object (optional)"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Artist",
+                                    "name": "author",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Artist"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Volume",
+                                    "name": "volume",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Volume"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Previous",
+                                    "name": "previous",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Previous"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Next",
+                                    "name": "next",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Next"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Shuffle",
+                                    "name": "shuffle",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Shuffle"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "On/Off",
+                                    "name": "power",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "On/Off"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Source",
+                                    "name": "source",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Source"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Name of the player",
+                                    "name": "currentSpeaker",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "ValidationTextBox",
+                                        "caption": "Name of the player"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Icon (MDI name)",
+                                    "name": "icon",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "ValidationTextBox",
+                                        "caption": "Icon (MDI name)"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Icon color",
+                                    "name": "color",
+                                    "width": "100px",
+                                    "add": -1,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectColor",
+                                        "caption": "Icon color"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Matches",
+                                    "name": "iconChoice",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "save": false
+                                }
+                            ],
+                            "form": [
+                                {
+                                    "type": "SelectObject",
+                                    "name": "internalNameEntity",
+                                    "caption": "Object (optional)"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "title",
+                                    "caption": "Title"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "author",
+                                    "caption": "Artist"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "volume",
+                                    "caption": "Volume"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "playPause",
+                                    "caption": "Playback"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "previous",
+                                    "caption": "Previous"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "next",
+                                    "caption": "Next"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "shuffle",
+                                    "caption": "Shuffle"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "power",
+                                    "caption": "On/Off"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "source",
+                                    "caption": "Source"
+                                },
+                                {
+                                    "type": "ValidationTextBox",
+                                    "name": "currentSpeaker",
+                                    "caption": "Name of the player"
+                                },
+                                {
+                                    "type": "RowLayout",
+                                    "name": "iconRow",
+                                    "items": [
+                                        {
+                                            "type": "ValidationTextBox",
+                                            "name": "icon",
+                                            "caption": "Icon (MDI name)"
+                                        },
+                                        {
+                                            "type": "Button",
+                                            "caption": "Search",
+                                            "onClick": "NSP_UISearchIcons($id, 'icon', $icon);"
+                                        },
+                                        {
+                                            "type": "Select",
+                                            "name": "iconChoice",
+                                            "caption": "Matches",
+                                            "visible": false,
+                                            "options": [
+                                                {
+                                                    "caption": "Please select",
+                                                    "value": ""
+                                                }
+                                            ],
+                                            "onChange": "NSP_UIApplyIcon($id, 'icon', $iconChoice);"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "SelectColor",
+                                    "name": "color",
+                                    "caption": "Icon color"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "List",
+                            "name": "cardAlarmValues",
+                            "caption": "Alarm system",
+                            "rowCount": 2,
+                            "add": true,
+                            "delete": true,
+                            "changeOrder": true,
+                            "columns": [
+                                {
+                                    "caption": "Status variable (first option = disarmed)",
+                                    "name": "internalNameEntity",
+                                    "width": "auto",
+                                    "add": 0,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Status variable (first option = disarmed)"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Shown modes (comma separated, empty = all)",
+                                    "name": "supportedModes",
+                                    "width": "250px",
+                                    "add": "",
+                                    "edit": {
+                                        "type": "ValidationTextBox",
+                                        "caption": "Shown modes (comma separated, empty = all)"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Code also required for arming",
+                                    "name": "codeToArm",
+                                    "width": "100px",
+                                    "add": false,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "CheckBox",
+                                        "caption": "Code also required for arming"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Delay is running",
+                                    "name": "pendingVariable",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Delay is running"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Alarm triggered",
+                                    "name": "triggerVariable",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Alarm triggered"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Open sensors",
+                                    "name": "openSensors",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Open sensors"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Card with the open sensors",
+                                    "name": "destination",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "Select",
+                                        "caption": "Card with the open sensors",
+                                        "options": [
+                                            {
+                                                "caption": "None",
+                                                "value": ""
+                                            }
+                                        ]
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Script instead of switching",
+                                    "name": "scriptID",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectScript",
+                                        "caption": "Script instead of switching"
+                                    },
+                                    "save": true
+                                }
+                            ],
+                            "form": [
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "internalNameEntity",
+                                    "caption": "Status variable (first option = disarmed)"
+                                },
+                                {
+                                    "type": "ValidationTextBox",
+                                    "name": "supportedModes",
+                                    "caption": "Shown modes (comma separated, empty = all)"
+                                },
+                                {
+                                    "type": "CheckBox",
+                                    "name": "codeToArm",
+                                    "caption": "Code also required for arming"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "pendingVariable",
+                                    "caption": "Delay is running"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "triggerVariable",
+                                    "caption": "Alarm triggered"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "openSensors",
+                                    "caption": "Open sensors"
+                                },
+                                {
+                                    "type": "Select",
+                                    "name": "destination",
+                                    "caption": "Card with the open sensors",
+                                    "options": [
+                                        {
+                                            "caption": "None",
+                                            "value": ""
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "SelectScript",
+                                    "name": "scriptID",
+                                    "caption": "Script instead of switching"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "List",
+                            "name": "navItems",
+                            "caption": "Own navigation buttons",
+                            "rowCount": 2,
+                            "add": true,
+                            "delete": true,
+                            "changeOrder": true,
+                            "columns": [
+                                {
+                                    "caption": "Side",
+                                    "name": "side",
+                                    "width": "100px",
+                                    "add": "left",
+                                    "edit": {
+                                        "type": "Select",
+                                        "caption": "Side",
+                                        "options": [
+                                            {
+                                                "caption": "Left",
+                                                "value": "left"
+                                            },
+                                            {
+                                                "caption": "Right",
+                                                "value": "right"
+                                            }
+                                        ]
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Destination",
+                                    "name": "destination",
+                                    "width": "auto",
+                                    "add": "",
+                                    "edit": {
+                                        "type": "Select",
+                                        "caption": "Destination",
+                                        "options": [
+                                            {
+                                                "caption": "None",
+                                                "value": ""
+                                            }
+                                        ]
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Icon (MDI name)",
+                                    "name": "icon",
+                                    "width": "180px",
+                                    "add": "",
+                                    "edit": {
+                                        "type": "ValidationTextBox",
+                                        "caption": "Icon (MDI name)"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Icon when active (MDI name)",
+                                    "name": "iconOn",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "ValidationTextBox",
+                                        "caption": "Icon when active (MDI name)"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Icon color",
+                                    "name": "color",
+                                    "width": "100px",
+                                    "add": -1,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectColor",
+                                        "caption": "Icon color"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Icon color when active",
+                                    "name": "colorOn",
+                                    "width": "100px",
+                                    "add": -1,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectColor",
+                                        "caption": "Icon color when active"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Status variable",
+                                    "name": "internalNameEntity",
+                                    "width": "100px",
+                                    "add": 0,
+                                    "visible": false,
+                                    "edit": {
+                                        "type": "SelectVariable",
+                                        "caption": "Status variable"
+                                    },
+                                    "save": true
+                                },
+                                {
+                                    "caption": "Matches",
+                                    "name": "iconChoice",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "save": false
+                                },
+                                {
+                                    "caption": "Matches",
+                                    "name": "iconOnChoice",
+                                    "width": "100px",
+                                    "add": "",
+                                    "visible": false,
+                                    "save": false
+                                }
+                            ],
+                            "form": [
+                                {
+                                    "type": "Select",
+                                    "name": "side",
+                                    "caption": "Side",
+                                    "options": [
+                                        {
+                                            "caption": "Left",
+                                            "value": "left"
+                                        },
+                                        {
+                                            "caption": "Right",
+                                            "value": "right"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "Select",
+                                    "name": "destination",
+                                    "caption": "Destination",
+                                    "options": [
+                                        {
+                                            "caption": "None",
+                                            "value": ""
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "RowLayout",
+                                    "name": "iconRow",
+                                    "items": [
+                                        {
+                                            "type": "ValidationTextBox",
+                                            "name": "icon",
+                                            "caption": "Icon (MDI name)"
+                                        },
+                                        {
+                                            "type": "Button",
+                                            "caption": "Search",
+                                            "onClick": "NSP_UISearchIcons($id, 'icon', $icon);"
+                                        },
+                                        {
+                                            "type": "Select",
+                                            "name": "iconChoice",
+                                            "caption": "Matches",
+                                            "visible": false,
+                                            "options": [
+                                                {
+                                                    "caption": "Please select",
+                                                    "value": ""
+                                                }
+                                            ],
+                                            "onChange": "NSP_UIApplyIcon($id, 'icon', $iconChoice);"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "RowLayout",
+                                    "name": "iconOnRow",
+                                    "items": [
+                                        {
+                                            "type": "ValidationTextBox",
+                                            "name": "iconOn",
+                                            "caption": "Icon when active (MDI name)"
+                                        },
+                                        {
+                                            "type": "Button",
+                                            "caption": "Search",
+                                            "onClick": "NSP_UISearchIcons($id, 'iconOn', $iconOn);"
+                                        },
+                                        {
+                                            "type": "Select",
+                                            "name": "iconOnChoice",
+                                            "caption": "Matches",
+                                            "visible": false,
+                                            "options": [
+                                                {
+                                                    "caption": "Please select",
+                                                    "value": ""
+                                                }
+                                            ],
+                                            "onChange": "NSP_UIApplyIcon($id, 'iconOn', $iconOnChoice);"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "SelectColor",
+                                    "name": "color",
+                                    "caption": "Icon color"
+                                },
+                                {
+                                    "type": "SelectColor",
+                                    "name": "colorOn",
+                                    "caption": "Icon color when active"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "internalNameEntity",
+                                    "caption": "Status variable"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "Select",
+                    "name": "defaultCard",
+                    "caption": "Default card",
+                    "options": [
+                        {
+                            "caption": "Last card",
+                            "value": ""
+                        }
+                    ]
+                }
+            ]
         },
         {
             "type": "ExpansionPanel",
             "caption": "Screensaver",
             "items": [
                 {
-                    "type": "HorizontalSlider",
-                    "name": "standbyBrightness",
-                    "caption": "Standby Brightness",
-                    "minimum": 0,
-                    "maximum": 100
-                },
-                {
                     "type": "CheckBox",
                     "name": "screensaver",
                     "caption": "Screensaver active"
                 },
                 {
-                    "type": "NumberSpinner",
-                    "name": "screensaverTimeout",
-                    "caption": "Timeout",
-                    "suffix": "seconds"
+                    "type": "RowLayout",
+                    "items": [
+                        {
+                            "type": "Select",
+                            "name": "screensaverType",
+                            "caption": "Layout",
+                            "options": [
+                                {
+                                    "caption": "Standard",
+                                    "value": "screensaver"
+                                },
+                                {
+                                    "caption": "Alternative 2",
+                                    "value": "screensaver2"
+                                },
+                                {
+                                    "caption": "Alternative 3 (not US landscape)",
+                                    "value": "screensaver3"
+                                }
+                            ],
+                            "onChange": "NSP_UIShowField($id, 'screensaverColors', $screensaverType == 'screensaver');"
+                        },
+                        {
+                            "type": "NumberSpinner",
+                            "name": "screensaverTimeout",
+                            "caption": "Timeout",
+                            "suffix": "seconds",
+                            "minimum": 0
+                        }
+                    ]
+                },
+                {
+                    "type": "CheckBox",
+                    "name": "doubleTapToUnlock",
+                    "caption": "Double tap to leave the screensaver"
+                },
+                {
+                    "type": "RowLayout",
+                    "items": [
+                        {
+                            "type": "ValidationTextBox",
+                            "name": "timeFormat",
+                            "caption": "Time format"
+                        },
+                        {
+                            "type": "ValidationTextBox",
+                            "name": "timeAdditional",
+                            "caption": "Additional text next to the time"
+                        }
+                    ]
+                },
+                {
+                    "type": "RowLayout",
+                    "items": [
+                        {
+                            "type": "ValidationTextBox",
+                            "name": "dateFormat",
+                            "caption": "Date format"
+                        },
+                        {
+                            "type": "ValidationTextBox",
+                            "name": "dateAdditional",
+                            "caption": "Additional text next to the date"
+                        }
+                    ]
+                },
+                {
+                    "type": "List",
+                    "name": "screensaverEntities",
+                    "caption": "Values on the screensaver (the first one is the main value)",
+                    "rowCount": 6,
+                    "add": true,
+                    "delete": true,
+                    "changeOrder": true,
+                    "columns": [
+                        {
+                            "caption": "Type",
+                            "name": "type",
+                            "width": "150px",
+                            "add": "text",
+                            "edit": {
+                                "type": "Select",
+                                "caption": "Type",
+                                "options": [
+                                    {
+                                        "caption": "Text",
+                                        "value": "text"
+                                    },
+                                    {
+                                        "caption": "Switch",
+                                        "value": "switch"
+                                    },
+                                    {
+                                        "caption": "Empty place",
+                                        "value": "delete"
+                                    }
+                                ]
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Name",
+                            "name": "DisplayNameEntity",
+                            "width": "250px",
+                            "add": "",
+                            "edit": {
+                                "type": "ValidationTextBox",
+                                "caption": "Name"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Variable",
+                            "name": "internalNameEntity",
+                            "width": "auto",
+                            "add": 0,
+                            "edit": {
+                                "type": "SelectVariable",
+                                "caption": "Variable"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Icon (MDI name)",
+                            "name": "icon",
+                            "width": "180px",
+                            "add": "",
+                            "edit": {
+                                "type": "ValidationTextBox",
+                                "caption": "Icon (MDI name)"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Fixed text (placeholder {{VariableID}})",
+                            "name": "text",
+                            "width": "100px",
+                            "add": "",
+                            "visible": false,
+                            "edit": {
+                                "type": "ValidationTextBox",
+                                "caption": "Fixed text (placeholder {{VariableID}})"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Icon when active (MDI name)",
+                            "name": "iconOn",
+                            "width": "100px",
+                            "add": "",
+                            "visible": false,
+                            "edit": {
+                                "type": "ValidationTextBox",
+                                "caption": "Icon when active (MDI name)"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Icon color",
+                            "name": "color",
+                            "width": "100px",
+                            "add": -1,
+                            "visible": false,
+                            "edit": {
+                                "type": "SelectColor",
+                                "caption": "Icon color"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Icon color when active",
+                            "name": "colorOn",
+                            "width": "100px",
+                            "add": -1,
+                            "visible": false,
+                            "edit": {
+                                "type": "SelectColor",
+                                "caption": "Icon color when active"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Icon from variable (weather condition or MDI name)",
+                            "name": "iconVariable",
+                            "width": "100px",
+                            "add": 0,
+                            "visible": false,
+                            "edit": {
+                                "type": "SelectVariable",
+                                "caption": "Icon from variable (weather condition or MDI name)"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Hide while this variable is active",
+                            "name": "hideVariable",
+                            "width": "100px",
+                            "add": 0,
+                            "visible": false,
+                            "edit": {
+                                "type": "SelectVariable",
+                                "caption": "Hide while this variable is active"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Matches",
+                            "name": "iconChoice",
+                            "width": "100px",
+                            "add": "",
+                            "visible": false,
+                            "save": false
+                        },
+                        {
+                            "caption": "Matches",
+                            "name": "iconOnChoice",
+                            "width": "100px",
+                            "add": "",
+                            "visible": false,
+                            "save": false
+                        }
+                    ],
+                    "form": [
+                        {
+                            "type": "Select",
+                            "name": "type",
+                            "caption": "Type",
+                            "options": [
+                                {
+                                    "caption": "Text",
+                                    "value": "text"
+                                },
+                                {
+                                    "caption": "Switch",
+                                    "value": "switch"
+                                },
+                                {
+                                    "caption": "Empty place",
+                                    "value": "delete"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "ValidationTextBox",
+                            "name": "DisplayNameEntity",
+                            "caption": "Name"
+                        },
+                        {
+                            "type": "SelectVariable",
+                            "name": "internalNameEntity",
+                            "caption": "Variable"
+                        },
+                        {
+                            "type": "ValidationTextBox",
+                            "name": "text",
+                            "caption": "Fixed text (placeholder {{VariableID}})"
+                        },
+                        {
+                            "type": "ExpansionPanel",
+                            "caption": "Appearance",
+                            "items": [
+                                {
+                                    "type": "RowLayout",
+                                    "name": "iconRow",
+                                    "items": [
+                                        {
+                                            "type": "ValidationTextBox",
+                                            "name": "icon",
+                                            "caption": "Icon (MDI name)"
+                                        },
+                                        {
+                                            "type": "Button",
+                                            "caption": "Search",
+                                            "onClick": "NSP_UISearchIcons($id, 'icon', $icon);"
+                                        },
+                                        {
+                                            "type": "Select",
+                                            "name": "iconChoice",
+                                            "caption": "Matches",
+                                            "visible": false,
+                                            "options": [
+                                                {
+                                                    "caption": "Please select",
+                                                    "value": ""
+                                                }
+                                            ],
+                                            "onChange": "NSP_UIApplyIcon($id, 'icon', $iconChoice);"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "RowLayout",
+                                    "name": "iconOnRow",
+                                    "items": [
+                                        {
+                                            "type": "ValidationTextBox",
+                                            "name": "iconOn",
+                                            "caption": "Icon when active (MDI name)"
+                                        },
+                                        {
+                                            "type": "Button",
+                                            "caption": "Search",
+                                            "onClick": "NSP_UISearchIcons($id, 'iconOn', $iconOn);"
+                                        },
+                                        {
+                                            "type": "Select",
+                                            "name": "iconOnChoice",
+                                            "caption": "Matches",
+                                            "visible": false,
+                                            "options": [
+                                                {
+                                                    "caption": "Please select",
+                                                    "value": ""
+                                                }
+                                            ],
+                                            "onChange": "NSP_UIApplyIcon($id, 'iconOn', $iconOnChoice);"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "SelectColor",
+                                    "name": "color",
+                                    "caption": "Icon color"
+                                },
+                                {
+                                    "type": "SelectColor",
+                                    "name": "colorOn",
+                                    "caption": "Icon color when active"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "iconVariable",
+                                    "caption": "Icon from variable (weather condition or MDI name)"
+                                },
+                                {
+                                    "type": "SelectVariable",
+                                    "name": "hideVariable",
+                                    "caption": "Hide while this variable is active"
+                                }
+                            ]
+                        }
+                    ]
                 },
                 {
                     "type": "CheckBox",
                     "name": "weatherActive",
-                    "caption": "Weather active"
+                    "caption": "Use weather values from NSP_weatherUpdate if the list is empty"
+                },
+                {
+                    "type": "List",
+                    "name": "statusIcons",
+                    "caption": "Status icons",
+                    "rowCount": 2,
+                    "add": true,
+                    "delete": true,
+                    "changeOrder": true,
+                    "columns": [
+                        {
+                            "caption": "Side",
+                            "name": "side",
+                            "width": "100px",
+                            "add": "left",
+                            "edit": {
+                                "type": "Select",
+                                "caption": "Side",
+                                "options": [
+                                    {
+                                        "caption": "Left",
+                                        "value": "left"
+                                    },
+                                    {
+                                        "caption": "Right",
+                                        "value": "right"
+                                    }
+                                ]
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Variable",
+                            "name": "internalNameEntity",
+                            "width": "auto",
+                            "add": 0,
+                            "edit": {
+                                "type": "SelectVariable",
+                                "caption": "Variable"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Icon (MDI name)",
+                            "name": "icon",
+                            "width": "180px",
+                            "add": "",
+                            "edit": {
+                                "type": "ValidationTextBox",
+                                "caption": "Icon (MDI name)"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Type",
+                            "name": "type",
+                            "width": "100px",
+                            "add": "text",
+                            "visible": false,
+                            "edit": {
+                                "type": "Select",
+                                "caption": "Type",
+                                "options": [
+                                    {
+                                        "caption": "Text",
+                                        "value": "text"
+                                    },
+                                    {
+                                        "caption": "Switch",
+                                        "value": "switch"
+                                    },
+                                    {
+                                        "caption": "Empty place",
+                                        "value": "delete"
+                                    }
+                                ]
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Fixed text (placeholder {{VariableID}})",
+                            "name": "text",
+                            "width": "100px",
+                            "add": "",
+                            "visible": false,
+                            "edit": {
+                                "type": "ValidationTextBox",
+                                "caption": "Fixed text (placeholder {{VariableID}})"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Icon when active (MDI name)",
+                            "name": "iconOn",
+                            "width": "100px",
+                            "add": "",
+                            "visible": false,
+                            "edit": {
+                                "type": "ValidationTextBox",
+                                "caption": "Icon when active (MDI name)"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Icon color",
+                            "name": "color",
+                            "width": "100px",
+                            "add": -1,
+                            "visible": false,
+                            "edit": {
+                                "type": "SelectColor",
+                                "caption": "Icon color"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Icon color when active",
+                            "name": "colorOn",
+                            "width": "100px",
+                            "add": -1,
+                            "visible": false,
+                            "edit": {
+                                "type": "SelectColor",
+                                "caption": "Icon color when active"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Icon from variable (weather condition or MDI name)",
+                            "name": "iconVariable",
+                            "width": "100px",
+                            "add": 0,
+                            "visible": false,
+                            "edit": {
+                                "type": "SelectVariable",
+                                "caption": "Icon from variable (weather condition or MDI name)"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Hide while this variable is active",
+                            "name": "hideVariable",
+                            "width": "100px",
+                            "add": 0,
+                            "visible": false,
+                            "edit": {
+                                "type": "SelectVariable",
+                                "caption": "Hide while this variable is active"
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Font size",
+                            "name": "font",
+                            "width": "100px",
+                            "add": "",
+                            "visible": false,
+                            "edit": {
+                                "type": "Select",
+                                "caption": "Font size",
+                                "options": [
+                                    {
+                                        "caption": "Default",
+                                        "value": ""
+                                    },
+                                    {
+                                        "caption": "Small",
+                                        "value": "small"
+                                    },
+                                    {
+                                        "caption": "Medium",
+                                        "value": "medium"
+                                    },
+                                    {
+                                        "caption": "Medium with icons",
+                                        "value": "medium-icon"
+                                    },
+                                    {
+                                        "caption": "Large",
+                                        "value": "large"
+                                    }
+                                ]
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Matches",
+                            "name": "iconChoice",
+                            "width": "100px",
+                            "add": "",
+                            "visible": false,
+                            "save": false
+                        },
+                        {
+                            "caption": "Matches",
+                            "name": "iconOnChoice",
+                            "width": "100px",
+                            "add": "",
+                            "visible": false,
+                            "save": false
+                        }
+                    ],
+                    "form": [
+                        {
+                            "type": "Select",
+                            "name": "side",
+                            "caption": "Side",
+                            "options": [
+                                {
+                                    "caption": "Left",
+                                    "value": "left"
+                                },
+                                {
+                                    "caption": "Right",
+                                    "value": "right"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Select",
+                            "name": "type",
+                            "caption": "Type",
+                            "options": [
+                                {
+                                    "caption": "Text",
+                                    "value": "text"
+                                },
+                                {
+                                    "caption": "Switch",
+                                    "value": "switch"
+                                },
+                                {
+                                    "caption": "Empty place",
+                                    "value": "delete"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "SelectVariable",
+                            "name": "internalNameEntity",
+                            "caption": "Variable"
+                        },
+                        {
+                            "type": "ValidationTextBox",
+                            "name": "text",
+                            "caption": "Fixed text (placeholder {{VariableID}})"
+                        },
+                        {
+                            "type": "RowLayout",
+                            "name": "iconRow",
+                            "items": [
+                                {
+                                    "type": "ValidationTextBox",
+                                    "name": "icon",
+                                    "caption": "Icon (MDI name)"
+                                },
+                                {
+                                    "type": "Button",
+                                    "caption": "Search",
+                                    "onClick": "NSP_UISearchIcons($id, 'icon', $icon);"
+                                },
+                                {
+                                    "type": "Select",
+                                    "name": "iconChoice",
+                                    "caption": "Matches",
+                                    "visible": false,
+                                    "options": [
+                                        {
+                                            "caption": "Please select",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "onChange": "NSP_UIApplyIcon($id, 'icon', $iconChoice);"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "RowLayout",
+                            "name": "iconOnRow",
+                            "items": [
+                                {
+                                    "type": "ValidationTextBox",
+                                    "name": "iconOn",
+                                    "caption": "Icon when active (MDI name)"
+                                },
+                                {
+                                    "type": "Button",
+                                    "caption": "Search",
+                                    "onClick": "NSP_UISearchIcons($id, 'iconOn', $iconOn);"
+                                },
+                                {
+                                    "type": "Select",
+                                    "name": "iconOnChoice",
+                                    "caption": "Matches",
+                                    "visible": false,
+                                    "options": [
+                                        {
+                                            "caption": "Please select",
+                                            "value": ""
+                                        }
+                                    ],
+                                    "onChange": "NSP_UIApplyIcon($id, 'iconOn', $iconOnChoice);"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "SelectColor",
+                            "name": "color",
+                            "caption": "Icon color"
+                        },
+                        {
+                            "type": "SelectColor",
+                            "name": "colorOn",
+                            "caption": "Icon color when active"
+                        },
+                        {
+                            "type": "SelectVariable",
+                            "name": "iconVariable",
+                            "caption": "Icon from variable (weather condition or MDI name)"
+                        },
+                        {
+                            "type": "SelectVariable",
+                            "name": "hideVariable",
+                            "caption": "Hide while this variable is active"
+                        },
+                        {
+                            "type": "Select",
+                            "name": "font",
+                            "caption": "Font size",
+                            "options": [
+                                {
+                                    "caption": "Default",
+                                    "value": ""
+                                },
+                                {
+                                    "caption": "Small",
+                                    "value": "small"
+                                },
+                                {
+                                    "caption": "Medium",
+                                    "value": "medium"
+                                },
+                                {
+                                    "caption": "Medium with icons",
+                                    "value": "medium-icon"
+                                },
+                                {
+                                    "caption": "Large",
+                                    "value": "large"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "List",
+                    "name": "screensaverColors",
+                    "caption": "Colors",
+                    "rowCount": 4,
+                    "add": true,
+                    "delete": true,
+                    "changeOrder": true,
+                    "columns": [
+                        {
+                            "caption": "Element",
+                            "name": "element",
+                            "width": "auto",
+                            "add": 0,
+                            "edit": {
+                                "type": "Select",
+                                "caption": "Element",
+                                "options": [
+                                    {
+                                        "caption": "Background",
+                                        "value": 0
+                                    },
+                                    {
+                                        "caption": "Time",
+                                        "value": 1
+                                    },
+                                    {
+                                        "caption": "AM/PM",
+                                        "value": 2
+                                    },
+                                    {
+                                        "caption": "Date",
+                                        "value": 3
+                                    },
+                                    {
+                                        "caption": "Main value",
+                                        "value": 4
+                                    },
+                                    {
+                                        "caption": "Forecast heading 1",
+                                        "value": 5
+                                    },
+                                    {
+                                        "caption": "Forecast heading 2",
+                                        "value": 6
+                                    },
+                                    {
+                                        "caption": "Forecast heading 3",
+                                        "value": 7
+                                    },
+                                    {
+                                        "caption": "Forecast heading 4",
+                                        "value": 8
+                                    },
+                                    {
+                                        "caption": "Forecast value 1",
+                                        "value": 9
+                                    },
+                                    {
+                                        "caption": "Forecast value 2",
+                                        "value": 10
+                                    },
+                                    {
+                                        "caption": "Forecast value 3",
+                                        "value": 11
+                                    },
+                                    {
+                                        "caption": "Forecast value 4",
+                                        "value": 12
+                                    },
+                                    {
+                                        "caption": "Bar",
+                                        "value": 13
+                                    },
+                                    {
+                                        "caption": "Second main value",
+                                        "value": 14
+                                    },
+                                    {
+                                        "caption": "Additional time text",
+                                        "value": 15
+                                    }
+                                ]
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Color",
+                            "name": "color",
+                            "width": "150px",
+                            "add": -1,
+                            "edit": {
+                                "type": "SelectColor",
+                                "caption": "Color"
+                            },
+                            "save": true
+                        }
+                    ]
                 }
             ]
         },
         {
             "type": "ExpansionPanel",
-            "name": "cardEntities",
-            "expanded": true,
-            "caption": "Card Entities",
+            "caption": "Brightness",
             "items": [
                 {
+                    "type": "HorizontalSlider",
+                    "name": "standbyBrightness",
+                    "caption": "Brightness of the screensaver",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                {
+                    "type": "HorizontalSlider",
+                    "name": "activeBrightness",
+                    "caption": "Brightness during operation",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                {
                     "type": "List",
-                    "name": "listCards",
-                    "caption": "List of Cards",
-                    "rowCount": 5,
+                    "name": "brightnessSchedule",
+                    "caption": "Schedule",
+                    "rowCount": 4,
                     "add": true,
                     "delete": true,
-                    "sort": {
-                        "column": "heading",
-                        "direction": "ascending"
-                    },
+                    "changeOrder": true,
                     "columns": [
                         {
-                            "caption": "Heading",
-                            "name": "heading",
-                            "width": "350px",
-                            "add": "-",
+                            "caption": "Start",
+                            "name": "start",
+                            "width": "150px",
+                            "add": "time",
+                            "edit": {
+                                "type": "Select",
+                                "caption": "Start",
+                                "options": [
+                                    {
+                                        "caption": "Time of day",
+                                        "value": "time"
+                                    },
+                                    {
+                                        "caption": "Sunrise",
+                                        "value": "sunrise"
+                                    },
+                                    {
+                                        "caption": "Sunset",
+                                        "value": "sunset"
+                                    }
+                                ]
+                            },
+                            "save": true
+                        },
+                        {
+                            "caption": "Time of day (HH:MM)",
+                            "name": "time",
+                            "width": "180px",
+                            "add": "",
                             "edit": {
                                 "type": "ValidationTextBox",
-                                "name": "displayNameEntity",
-                                "caption": "DisplayNameEntity"
-                            }
+                                "caption": "Time of day (HH:MM)"
+                            },
+                            "save": true
                         },
                         {
-                            "caption": "Card Type",
-                            "name": "cardType",
-                            "width": "100px",
-                            "add": "cardEntities",
+                            "caption": "Offset",
+                            "name": "offset",
+                            "width": "120px",
+                            "add": 0,
                             "edit": {
-                                "type": "Select",
-                                "onChange": "NSP_showCardValueList($id, $cardType);",
-                                "caption": "Einheit",
-                                "options": [
-                                    {
-                                        "caption": "Card Entities ",
-                                        "value": "cardEntities"
-                                    },
-                                    {
-                                        "caption": "Card Grid ",
-                                        "value": "cardGrid"
-                                    },
-                                    {
-                                        "caption": "Card Thermo (keine Funktion)",
-                                        "value": "cardThermo"
-                                    },
-                                    {
-                                        "caption": "Card Media",
-                                        "value": "cardMedia"
-                                    },
-                                    {
-                                        "caption": "Card Alarm (keine Funktion)",
-                                        "value": "cardAlarm"
-                                    },
-                                    {
-                                        "caption": "Card QR (keine Funktion)",
-                                        "value": "cardQR"
-                                    }
-                                ]
-                            }
+                                "type": "NumberSpinner",
+                                "caption": "Offset",
+                                "suffix": "minutes"
+                            },
+                            "save": true
                         },
                         {
-                            "caption": "Navigation",
-                            "name": "navigation",
-                            "width": "100px",
-                            "add": "~delete~~~~~delete~~~~~",
+                            "caption": "Screensaver (-1 = unchanged)",
+                            "name": "sleep",
+                            "width": "auto",
+                            "add": -1,
                             "edit": {
-                                "type": "Select",
-                                "name": "DeviceType",
-                                "caption": "Einheit",
-                                "options": [
-                                    {
-                                        "caption": "0|0",
-                                        "value": "~delete~~~~~delete~~~~~"
-                                    },
-                                    {
-                                        "caption": "0|1",
-                                        "value": "~delete~~~~~x~navNext~>~65535~~"
-                                    },
-                                    {
-                                        "caption": "1|0",
-                                        "value": "x~navPrev~<~65535~~~delete~~~~~"
-                                    },
-                                    {
-                                        "caption": "1|1",
-                                        "value": "x~navPrev~<~65535~~~x~navNext~>~65535~~"
-                                    }
-                                ]
-                            }
+                                "type": "NumberSpinner",
+                                "caption": "Screensaver (-1 = unchanged)",
+                                "suffix": "%",
+                                "minimum": -1,
+                                "maximum": 100
+                            },
+                            "save": true
                         },
                         {
-                            "caption": "Card Entities Values",
-                            "name": "cardEntitiesValues",
-                            "width": "350px",
-                            "visible": false,
-                            "add": [],
+                            "caption": "Operation (-1 = unchanged)",
+                            "name": "active",
+                            "width": "auto",
+                            "add": -1,
                             "edit": {
-                                "type": "List",
-                                "enabled": true,
-                                "visible": true,
-                                "name": "cardEntitiesValues",
-                                "caption": "List of Card Entities Values",
-                                "rowCount": 4,
-                                "add": true,
-                                "delete": true,
-                                "sort": {
-                                    "column": "DisplayNameEntity",
-                                    "direction": "ascending"
-                                },
-                                "columns": [
-                                    {
-                                        "caption": "Type",
-                                        "width": "150x",
-                                        "name": "type",
-                                        "add": "light",
-                                        "edit": {
-                                            "type": "Select",
-                                            "name": "type",
-                                            "caption": "Type",
-                                            "onChange": "NSP_showCardEntitiesTypeValues($id, $type);",
-                                            "options": [
-                                                {
-                                                    "caption": "Light",
-                                                    "value": "light"
-                                                },
-                                                {
-                                                    "caption": "Shutter",
-                                                    "value": "shutter"
-                                                },
-                                                {
-                                                    "caption": "Delete",
-                                                    "value": "delete"
-                                                },
-                                                {
-                                                    "caption": "Text",
-                                                    "value": "text"
-                                                },
-                                                {
-                                                    "caption": "Button",
-                                                    "value": "button"
-                                                },
-                                                {
-                                                    "caption": "Switch",
-                                                    "value": "switch"
-                                                },
-                                                {
-                                                    "caption": "Number",
-                                                    "value": "number"
-                                                }
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "caption": "Variable (internalNameEntity)",
-                                        "name": "internalNameEntity",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Icon",
-                                        "name": "icon",
-                                        "width": "150px",
-                                        "add": "",
-                                        "edit": {
-                                            "type": "Select",
-                                            "name": "icon",
-                                            "caption": "Icon",
-                                            "options": []
-                                        }
-                                    },
-                                    {
-                                        "caption": "IconColor",
-                                        "name": "color",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectColor",
-                                            "name": "color",
-                                            "caption": "Color"
-                                        }
-                                    },
-                                    {
-                                        "caption": "DisplayNameEntity",
-                                        "name": "DisplayNameEntity",
-                                        "width": "200px",
-                                        "add": "-",
-                                        "edit": {
-                                            "type": "ValidationTextBox",
-                                            "name": "displayNameEntity",
-                                            "caption": "DisplayNameEntity"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Brightness",
-                                        "name": "sliderBrightnessPos",
-                                        "width": "200px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Color Temperature",
-                                        "name": "sliderColorTempPos",
-                                        "width": "200px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Text Content",
-                                        "name": "content",
-                                        "width": "200px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Color Mode",
-                                        "name": "colorMode",
-                                        "width": "200px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "caption": "Card Thermo Values",
-                            "name": "cardThermoValues",
-                            "width": "350px",
-                            "add": [],
-                            "visible": false,
-                            "edit": {
-                                "type": "List",
-                                "enabled": false,
-                                "visible": false,
-                                "name": "cardThermoValues",
-                                "caption": "List of Thermo Values",
-                                "rowCount": 4,
-                                "add": true,
-                                "delete": true,
-                                "sort": {
-                                    "column": "internalNameEntity",
-                                    "direction": "ascending"
-                                },
-                                "columns": [
-                                    {
-                                        "caption": "Variable (internalNameEntity)",
-                                        "name": "internalNameEntity",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Current Temperature",
-                                        "name": "currentTemp",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Destination Temperature",
-                                        "name": "destTemp",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Status",
-                                        "name": "status",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Minimum Temperature",
-                                        "name": "minTemp",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Maximum Temperature",
-                                        "name": "maxTemp",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Setp Temperature",
-                                        "name": "stepTemp",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Icon",
-                                        "name": "icon",
-                                        "width": "150px",
-                                        "add": "",
-                                        "edit": {
-                                            "type": "Select",
-                                            "name": "icon",
-                                            "caption": "Icon",
-                                            "options": [
-                                                {
-                                                    "caption": "-",
-                                                    "value": ""
-                                                },
-                                                {
-                                                    "caption": "ab-testing",
-                                                    "value": "ab-testing"
-                                                }
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "caption": "IconColor",
-                                        "name": "color",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectColor",
-                                            "name": "color",
-                                            "caption": "Color"
-                                        }
-                                    },
-                                    {
-                                        "caption": "DisplayNameEntity",
-                                        "name": "DisplayNameEntity",
-                                        "width": "200px",
-                                        "add": "-",
-                                        "edit": {
-                                            "type": "ValidationTextBox",
-                                            "name": "displayNameEntity",
-                                            "caption": "DisplayNameEntity"
-                                        }
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "caption": "Card Media Values",
-                            "name": "cardMediaValues",
-                            "width": "350px",
-                            "add": [],
-                            "visible": false,
-                            "edit": {
-                                "type": "List",
-                                "enabled": false,
-                                "visible": false,
-                                "name": "cardMediaValues",
-                                "caption": "List of Card Entities Values",
-                                "rowCount": 4,
-                                "add": true,
-                                "delete": true,
-                                "sort": {
-                                    "column": "title",
-                                    "direction": "ascending"
-                                },
-                                "columns": [
-                                    {
-                                        "caption": "Variable (internalNameEntity)",
-                                        "name": "internalNameEntity",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectObject",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Icon",
-                                        "name": "icon",
-                                        "width": "150px",
-                                        "add": "-",
-                                        "edit": {
-                                            "type": "Select",
-                                            "name": "icon",
-                                            "caption": "Icon",
-                                            "options": [
-                                                {
-                                                    "caption": "-",
-                                                    "value": ""
-                                                },
-                                                {
-                                                    "caption": "ab-testing",
-                                                    "value": "ab-testing"
-                                                }
-                                            ]
-                                        }
-                                    },
-                                    {
-                                        "caption": "Title",
-                                        "name": "title",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Author",
-                                        "name": "author",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Volume",
-                                        "name": "volume",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "PlayPause",
-                                        "name": "playPause",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Previous",
-                                        "name": "previous",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Next",
-                                        "name": "next",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "SelectVariable",
-                                            "name": "PropertyVariableID",
-                                            "caption": "Target"
-                                        }
-                                    },
-                                    {
-                                        "caption": "Current Speaker",
-                                        "name": "currentSpeaker",
-                                        "width": "150px",
-                                        "add": 0,
-                                        "edit": {
-                                            "type": "ValidationTextBox",
-                                            "name": "currentSpeaker",
-                                            "caption": "Target"
-                                        }
-                                    }
-                                ]
-                            }
+                                "type": "NumberSpinner",
+                                "caption": "Operation (-1 = unchanged)",
+                                "suffix": "%",
+                                "minimum": -1,
+                                "maximum": 100
+                            },
+                            "save": true
                         }
-                    ],
-                    "values": []
+                    ]
+                },
+                {
+                    "type": "RowLayout",
+                    "items": [
+                        {
+                            "type": "SelectVariable",
+                            "name": "standbyBrightnessVariable",
+                            "caption": "Screensaver brightness from variable"
+                        },
+                        {
+                            "type": "SelectVariable",
+                            "name": "activeBrightnessVariable",
+                            "caption": "Operation brightness from variable"
+                        }
+                    ]
+                },
+                {
+                    "type": "SelectVariable",
+                    "name": "sleepTrackingVariable",
+                    "caption": "Presence (display off when nobody is there)"
+                },
+                {
+                    "type": "RowLayout",
+                    "items": [
+                        {
+                            "type": "SelectVariable",
+                            "name": "sleepOverrideVariable",
+                            "caption": "Override while active",
+                            "onChange": "NSP_UIShowField($id, 'sleepOverrideBrightness', $sleepOverrideVariable >= 10000);"
+                        },
+                        {
+                            "type": "NumberSpinner",
+                            "name": "sleepOverrideBrightness",
+                            "caption": "Screensaver brightness while overridden",
+                            "suffix": "%",
+                            "minimum": 0,
+                            "maximum": 100
+                        }
+                    ]
+                },
+                {
+                    "type": "Select",
+                    "name": "backgroundColor",
+                    "caption": "Background",
+                    "options": [
+                        {
+                            "caption": "Dark gray",
+                            "value": 6371
+                        },
+                        {
+                            "caption": "Black",
+                            "value": 0
+                        }
+                    ]
+                },
+                {
+                    "type": "CheckBox",
+                    "name": "experimentalSliders",
+                    "caption": "Sliders react while moving (experimental)"
+                }
+            ]
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Hardware buttons",
+            "items": [
+                {
+                    "type": "Label",
+                    "caption": "The Tasmota option SetOption73 1 separates the buttons from the relays."
+                },
+                {
+                    "type": "RowLayout",
+                    "items": [
+                        {
+                            "type": "Select",
+                            "name": "button1Function",
+                            "caption": "Left button",
+                            "options": [
+                                {
+                                    "caption": "None (relay)",
+                                    "value": "none"
+                                },
+                                {
+                                    "caption": "Previous card",
+                                    "value": "prev"
+                                },
+                                {
+                                    "caption": "Next card",
+                                    "value": "next"
+                                },
+                                {
+                                    "caption": "Default card",
+                                    "value": "home"
+                                },
+                                {
+                                    "caption": "Switch variable",
+                                    "value": "toggle"
+                                }
+                            ],
+                            "onChange": "NSP_UIShowField($id, 'button1Variable', $button1Function == 'toggle');"
+                        },
+                        {
+                            "type": "SelectVariable",
+                            "name": "button1Variable",
+                            "caption": "Variable of the left button"
+                        }
+                    ]
+                },
+                {
+                    "type": "RowLayout",
+                    "items": [
+                        {
+                            "type": "Select",
+                            "name": "button2Function",
+                            "caption": "Right button",
+                            "options": [
+                                {
+                                    "caption": "None (relay)",
+                                    "value": "none"
+                                },
+                                {
+                                    "caption": "Previous card",
+                                    "value": "prev"
+                                },
+                                {
+                                    "caption": "Next card",
+                                    "value": "next"
+                                },
+                                {
+                                    "caption": "Default card",
+                                    "value": "home"
+                                },
+                                {
+                                    "caption": "Switch variable",
+                                    "value": "toggle"
+                                }
+                            ],
+                            "onChange": "NSP_UIShowField($id, 'button2Variable', $button2Function == 'toggle');"
+                        },
+                        {
+                            "type": "SelectVariable",
+                            "name": "button2Variable",
+                            "caption": "Variable of the right button"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Notifications and display update",
+            "items": [
+                {
+                    "type": "SelectScript",
+                    "name": "notificationScript",
+                    "caption": "Script for answers to notifications"
+                },
+                {
+                    "type": "Select",
+                    "name": "updateMode",
+                    "caption": "Display update",
+                    "options": [
+                        {
+                            "caption": "Ask on the display",
+                            "value": "auto-notify"
+                        },
+                        {
+                            "caption": "Automatic",
+                            "value": "auto"
+                        },
+                        {
+                            "caption": "Manual only",
+                            "value": "manual"
+                        }
+                    ]
+                },
+                {
+                    "type": "ValidationTextBox",
+                    "name": "displayURL",
+                    "caption": "Own address of the display file (http, empty = default)"
                 }
             ]
         }
     ],
     "actions": [
         {
-            "type": "TestCenter"
+            "type": "Label",
+            "name": "DisplayVersion",
+            "caption": "The display has not reported yet"
+        },
+        {
+            "type": "Button",
+            "caption": "Update display",
+            "confirm": "The display software is downloaded and installed. This takes several minutes. Continue?",
+            "onClick": "NSP_UpdateDisplay($id);"
+        },
+        {
+            "type": "ExpansionPanel",
+            "caption": "Test",
+            "items": [
+                {
+                    "type": "Label",
+                    "caption": "Only applied settings are shown on the panel."
+                },
+                {
+                    "type": "RowLayout",
+                    "items": [
+                        {
+                            "type": "Select",
+                            "name": "TestCard",
+                            "caption": "Card",
+                            "options": [
+                                {
+                                    "caption": "None",
+                                    "value": ""
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Button",
+                            "caption": "Show card",
+                            "onClick": "NSP_OpenCard($id, $TestCard);"
+                        },
+                        {
+                            "type": "Button",
+                            "caption": "Send test notification",
+                            "onClick": "NSP_UITestNotification($id);"
+                        }
+                    ]
+                }
+            ]
         },
         {
             "type": "Label",
-            "caption": "Spenden / Schenkung"
+            "caption": "Donations"
         },
         {
             "type": "Label",
-            "caption": "Dieses Modul ist für die nicht kommerzielle Nutzung kostenlos, Schenkungen als Unterstützung für den Autor werden hier akzeptiert:    "
+            "caption": "This module is free for non-commercial use. Donations to support the author are accepted here:    "
         },
         {
             "type": "RowLayout",
